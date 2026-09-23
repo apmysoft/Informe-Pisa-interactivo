@@ -20,7 +20,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   // Share URL & Text details
-  const shareUrl = typeof window !== 'undefined' ? window.location.href : 'https://antoniomadrazo.github.io/pisa-informe';
+  const shareUrl = typeof window !== 'undefined' ? window.location.href : 'https://apmysoft.github.io/Informe-Pisa-interactivo/';
   const shareTitle = 'Informe PISA (2000–2025) · Plataforma Histórica Interactiva';
   const shareDescription =
     'Explora la evolución histórica de España, sus CC.AA. y países de la OCDE en Matemáticas, Lectura y Ciencias (2000–2025).';

@@ -85,7 +85,7 @@ export default function App() {
   };
 
   const handleFooterCopy = async () => {
-    const url = typeof window !== 'undefined' ? window.location.href : 'https://antoniomadrazo.github.io/pisa-informe';
+    const url = typeof window !== 'undefined' ? window.location.href : 'https://apmysoft.github.io/Informe-Pisa-interactivo/';
     try {
       if (navigator.clipboard) {
         await navigator.clipboard.writeText(url);
