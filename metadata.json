@@ -1,0 +1,8 @@
+{
+  "name": "PISA España Histórico - Jamstack & Comparador Interactivo",
+  "description": "Visualizador interactivo del histórico del Informe PISA (2000-2022): Matemáticas, Lectura y Ciencias en España, Comunidades Autónomas y OCDE con líneas de tendencia y estilos por área geográfica.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
