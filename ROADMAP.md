@@ -25,8 +25,8 @@ con las fuentes oficiales, se corrigieron 213 y la corrección está publicada.
   La media UE usa la serie UE-27 recalculada por el INEE desde 2012. Los años anteriores quedan vacíos porque no hay dato oficial.
 - [x] R-6 Revisar las notas y los textos con afirmaciones erróneas
   Corregidas las notas de las áreas, las claves de la portada y la descripción de la tabla de datos.
-- [ ] R-7 Señalar en la web los datos con salvedades metodológicas
-  Las salvedades ya están en las notas de cada área, pero la web no las muestra: solo salen en la exportación JSON.
+- [x] R-7 Señalar en la web los datos con salvedades metodológicas
+  Bajo el gráfico aparecen las notas de las áreas seleccionadas y dos notas generales. La tabla marca con un número las áreas con nota y las lista al pie, y el CSV incluye una columna de notas.
 - [ ] R-8 Contrastar las cifras por comunidad de 2003 a 2012
   Son las únicas cifras que no se han comparado una a una con los informes oficiales. También falta añadir Ceuta y Melilla en 2009.
 
@@ -39,24 +39,6 @@ con las fuentes oficiales, se corrigieron 213 y la corrección está publicada.
 ## Detalle de lo pendiente
 
 Los datos están en `src/data/pisaData.ts`; su cabecera lista las fuentes.
-
-### R-7 Señalar en la web los datos con salvedades metodológicas
-
-- **Objetivo**: que quien mire el gráfico o la tabla vea las salvedades sin
-  descargar el JSON.
-- **Alcance**: mostrar el campo `notes` de cada área, por ejemplo en la leyenda
-  del gráfico o en la tabla. Salvedades que ya recogen las notas:
-  - Lectura de España 2018: la OCDE la publicó en 2020 con advertencias
-    (anexo A9 de PISA 2018).
-  - Reino Unido 2000 y 2003 y Países Bajos 2000: la OCDE los excluyó de sus
-    tablas por tasas de respuesta bajas.
-  - Cataluña 2025 sin dato comparable (23,2 % de exclusiones) y Murcia 2025
-    con cautela (12,7 %).
-  - Países Bajos, Canadá, Estados Unidos y Noruega en 2025: la OCDE pide
-    cautela porque no cumplieron algún estándar de muestreo.
-- **Falta añadir como nota**: matemáticas en 2000 y ciencias en 2000 y 2003
-  no están en la escala de tendencia actual (se fijó en 2003 y 2006).
-- **Hecho cuando**: las notas se ven en la web sin abrir la exportación.
 
 ### R-8 Contrastar las cifras por comunidad de 2003 a 2012
 

@@ -71,6 +71,12 @@ export const AREA_VISUAL_SLOTS: AreaVisualConfig[] = [
  * `null` significa que el área no participó por separado o que no hay dato oficial.
  * Las cifras por comunidad de 2003 a 2012 no se han contrastado una a una.
  */
+/** Salvedades que afectan a toda la serie, no a un área concreta. */
+export const GENERAL_DATA_NOTES: string[] = [
+  'Las escalas de tendencia se fijaron en 2000 para lectura, en 2003 para matemáticas y en 2006 para ciencias. Los datos de matemáticas de 2000 y de ciencias de 2000 y 2003 no son del todo comparables con los posteriores.',
+  'Si falta un año, el área no participó por separado en esa edición o no hay dato oficial.',
+];
+
 export const GEOGRAPHIC_AREAS: GeographicArea[] = [
   // --- Referencias Internacionales y Nacionales ---
   {

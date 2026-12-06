@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X, Download, FileSpreadsheet, FileCode, Check } from 'lucide-react';
-import { GEOGRAPHIC_AREAS, PISA_YEARS, DISCIPLINE_CONFIGS } from '../data/pisaData';
+import { GEOGRAPHIC_AREAS, PISA_YEARS, DISCIPLINE_CONFIGS, GENERAL_DATA_NOTES } from '../data/pisaData';
 import { DisciplineId } from '../types/pisa';
 
 interface DataTableModalProps {
@@ -21,9 +21,13 @@ export const DataTableModal: React.FC<DataTableModalProps> = ({
 
   if (!isOpen) return null;
 
+  // Number the areas that carry a caveat, in table order, for the footnotes
+  const notedAreas = GEOGRAPHIC_AREAS.filter((area) => area.notes);
+  const noteNumber = new Map(notedAreas.map((area, idx) => [area.id, idx + 1]));
+
   // Export as CSV
   const handleExportCSV = () => {
-    const headers = ['Area_Geografica', 'Categoria', 'Disciplina', ...PISA_YEARS.map((y) => `PISA_${y}`)];
+    const headers = ['Area_Geografica', 'Categoria', 'Disciplina', ...PISA_YEARS.map((y) => `PISA_${y}`), 'Notas'];
     const rows: string[] = [headers.join(',')];
 
     GEOGRAPHIC_AREAS.forEach((area) => {
@@ -37,6 +41,7 @@ export const DataTableModal: React.FC<DataTableModalProps> = ({
             const val = scores[y];
             return val !== null && val !== undefined ? val : '';
           }),
+          `"${(area.notes ?? '').replace(/"/g, '""')}"`,
         ];
         rows.push(rowData.join(','));
       });
@@ -177,6 +182,15 @@ export const DataTableModal: React.FC<DataTableModalProps> = ({
                         <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 inline-block" />
                       )}
                       <span className="text-slate-900 font-semibold">{area.name}</span>
+                      {noteNumber.has(area.id) && (
+                        <a
+                          href={`#nota-${area.id}`}
+                          className="text-amber-700 font-bold text-[10px] hover:underline"
+                          aria-label={`Ver nota ${noteNumber.get(area.id)} sobre ${area.name}`}
+                        >
+                          <sup>{noteNumber.get(area.id)}</sup>
+                        </a>
+                      )}
                     </td>
                     <td className="py-2 px-2 text-slate-400 capitalize">
                       {categoryLabel}
@@ -222,6 +236,25 @@ export const DataTableModal: React.FC<DataTableModalProps> = ({
               })}
             </tbody>
           </table>
+
+          <section aria-labelledby="notas-tabla-titulo" className="mt-5 text-[11px] text-slate-600">
+            <h4 id="notas-tabla-titulo" className="font-bold text-slate-900 mb-2">
+              Notas sobre los datos
+            </h4>
+            <ol className="space-y-1 leading-relaxed">
+              {notedAreas.map((area) => (
+                <li key={area.id} id={`nota-${area.id}`} className="scroll-mt-4">
+                  <span className="font-mono text-amber-700 font-bold mr-1">{noteNumber.get(area.id)}.</span>
+                  <strong className="text-slate-900">{area.name}:</strong> {area.notes}
+                </li>
+              ))}
+            </ol>
+            <ul className="mt-2 space-y-1 leading-relaxed">
+              {GENERAL_DATA_NOTES.map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
+          </section>
         </div>
 
         {/* Footer */}

@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useRef } from 'react';
 import { DisciplineId, AreaVisualConfig, TrendlineResult } from '../types/pisa';
-import { GEOGRAPHIC_AREAS, DISCIPLINE_CONFIGS, AREA_VISUAL_SLOTS, PISA_YEARS } from '../data/pisaData';
+import { GEOGRAPHIC_AREAS, DISCIPLINE_CONFIGS, AREA_VISUAL_SLOTS, PISA_YEARS, GENERAL_DATA_NOTES } from '../data/pisaData';
 import { calculateLinearRegression } from '../utils/math';
 import { TrendingUp, Info } from 'lucide-react';
 
@@ -872,6 +872,33 @@ export const PisaChart: React.FC<PisaChartProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Data caveats for the selected areas */}
+      <section
+        aria-labelledby="notas-datos-titulo"
+        className="mt-3 rounded-lg border border-amber-200 bg-amber-50/70 p-3 text-[11px] text-slate-700"
+      >
+        <h4 id="notas-datos-titulo" className="font-bold text-slate-900 mb-1.5 flex items-center gap-1.5">
+          <Info className="w-3.5 h-3.5 text-amber-700" aria-hidden="true" />
+          Notas sobre los datos
+        </h4>
+        <ul className="space-y-1 leading-relaxed">
+          {selectedAreaIds.map((areaId) => {
+            const area = GEOGRAPHIC_AREAS.find((a) => a.id === areaId);
+            if (!area?.notes) return null;
+            return (
+              <li key={areaId}>
+                <strong className="text-slate-900">{area.shortName}:</strong> {area.notes}
+              </li>
+            );
+          })}
+          {GENERAL_DATA_NOTES.map((note) => (
+            <li key={note} className="text-slate-600">
+              {note}
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {/* Footer Notes */}
       <div className="mt-3 flex items-center justify-between flex-wrap gap-2 text-[11px] text-slate-500 px-1">
