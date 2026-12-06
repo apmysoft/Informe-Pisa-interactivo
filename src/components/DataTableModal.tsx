@@ -73,7 +73,7 @@ export const DataTableModal: React.FC<DataTableModalProps> = ({
               <span>Tabla de Datos Históricos del Informe PISA (2000–2022)</span>
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              Datos oficiales consolidados de España, CC.AA. y referencias OCDE / UE.
+              Datos de los informes de la OCDE y del INEE. Una celda vacía indica que el área no participó por separado o que no hay dato oficial.
             </p>
           </div>
 

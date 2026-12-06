@@ -28,17 +28,17 @@ export const KeyInsightsSummary: React.FC = () => {
             <span>Referentes Globales OCDE</span>
           </div>
           <p className="text-slate-600 leading-relaxed text-[11px]">
-            Singapur lidera mundialmente (&gt;560 pts), Japón y Corea del Sur encabezan la OCDE en ciencias, mientras que Estonia e Irlanda se sitúan como los mejores referentes de la Unión Europea en ciencias y comprensión lectora.
+            Singapur está entre los primeros del mundo en todas las competencias (563 en matemáticas en 2025). Japón, Corea y Estonia encabezan la OCDE, y Estonia e Irlanda son los mejores referentes de la Unión Europea.
           </p>
         </div>
 
         <div className="bg-slate-50 border border-slate-200/80 rounded-lg p-3">
           <div className="font-bold text-slate-900 mb-1 flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-amber-600" />
-            <span>Impacto y Resiliencia 2022</span>
+            <span>Pandemia y PISA 2025</span>
           </div>
           <p className="text-slate-600 leading-relaxed text-[11px]">
-            La edición post-pandemia registró una caída generalizada en la OCDE (-15 pts en Matemáticas). España amortiguó el retroceso (-8 pts en matemáticas), aunque persistieron contrastes entre comunidades.
+            En 2022 la OCDE cayó 15 puntos en matemáticas y España, 8. En 2025 España marca mínimos de la serie: 457 en matemáticas, 451 en lectura y 477 en ciencias, por debajo de la media OCDE en las tres.
           </p>
         </div>
 
@@ -48,7 +48,7 @@ export const KeyInsightsSummary: React.FC = () => {
             <span>Dispersión Territorial en España</span>
           </div>
           <p className="text-slate-600 leading-relaxed text-[11px]">
-            La diferencia entre la comunidad de mayor puntuación (Castilla y León con ~500-506 pts) y las de menor rendimiento supera los 40 puntos, distancia similar a dos cursos lectivos dentro del sistema educativo español.
+            En 2025, entre Madrid (477 en matemáticas) y la Comunitat Valenciana (435) hay más de 40 puntos, sin contar Ceuta y Melilla. Cataluña no tiene dato comparable en 2025 por su alta tasa de alumnado excluido.
           </p>
         </div>
       </div>
