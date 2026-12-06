@@ -68,13 +68,16 @@ export const AREA_VISUAL_SLOTS: AreaVisualConfig[] = [
  * - España y CC. AA.: INEE (Informe español PISA 2025 y sus tablas; indicadores SEIE 2017, 2021 y 2024;
  *   boletines educainee 57 y 79).
  * - Total UE: serie UE-27 recalculada por el INEE; no hay dato oficial antes de 2012.
+ * - CC. AA. 2003 a 2012: informes españoles PISA 2003 y 2006 y tablas 2.1, 2.8 y 2.11 del de 2012 (INEE).
+ *   Las de 2006 y 2009 se han leído de las figuras 2.7 y siguientes del Informe español PISA 2015
+ *   (precisión de ±1 punto): no se ha encontrado una tabla oficial accesible con esas cifras.
  * `null` significa que el área no participó por separado o que no hay dato oficial.
- * Las cifras por comunidad de 2003 a 2012 no se han contrastado una a una.
  */
 /** Salvedades que afectan a toda la serie, no a un área concreta. */
 export const GENERAL_DATA_NOTES: string[] = [
   'Las escalas de tendencia se fijaron en 2000 para lectura, en 2003 para matemáticas y en 2006 para ciencias. Los datos de matemáticas de 2000 y de ciencias de 2000 y 2003 no son del todo comparables con los posteriores.',
   'Si falta un año, el área no participó por separado en esa edición o no hay dato oficial.',
+  'Las puntuaciones por comunidad de 2006 y 2009 se han tomado de las gráficas de evolución del Informe español PISA 2015 del INEE y pueden diferir en un punto de las publicadas.',
 ];
 
 export const GEOGRAPHIC_AREAS: GeographicArea[] = [
@@ -124,9 +127,9 @@ export const GEOGRAPHIC_AREAS: GeographicArea[] = [
     category: 'comunidad',
     regionCode: 'CL',
     historicalScores: {
-      matematicas: { 2000: null, 2003: 503, 2006: 508, 2009: 514, 2012: 509, 2015: 506, 2018: 502, 2022: 499, 2025: 472 },
-      lectura:      { 2000: null, 2003: 499, 2006: 496, 2009: 503, 2012: 505, 2015: 522, 2018: 497, 2022: 498, 2025: 466 },
-      ciencias:     { 2000: null, 2003: 514, 2006: 520, 2009: 516, 2012: 519, 2015: 519, 2018: 501, 2022: 506, 2025: 493 },
+      matematicas: { 2000: null, 2003: 503, 2006: 516, 2009: 514, 2012: 509, 2015: 506, 2018: 502, 2022: 499, 2025: 472 },
+      lectura:      { 2000: null, 2003: 499, 2006: 478, 2009: 503, 2012: 505, 2015: 522, 2018: 497, 2022: 498, 2025: 466 },
+      ciencias:     { 2000: null, 2003: 502, 2006: 520, 2009: 516, 2012: 519, 2015: 519, 2018: 501, 2022: 506, 2025: 493 },
     },
     notes: 'Líder habitual en rendimiento PISA en España en las tres competencias.',
   },
@@ -150,9 +153,9 @@ export const GEOGRAPHIC_AREAS: GeographicArea[] = [
     category: 'comunidad',
     regionCode: 'CB',
     historicalScores: {
-      matematicas: { 2000: null, 2003: null, 2006: 495, 2009: 495, 2012: 495, 2015: 495, 2018: 499, 2022: 495, 2025: 470 },
-      lectura:      { 2000: null, 2003: null, 2006: 478, 2009: 488, 2012: 501, 2015: 501, 2018: 483, 2022: 494, 2025: 461 },
-      ciencias:     { 2000: null, 2003: null, 2006: 502, 2009: 500, 2012: 509, 2015: 496, 2018: 495, 2022: 504, 2025: 490 },
+      matematicas: { 2000: null, 2003: null, 2006: 502, 2009: 495, 2012: 491, 2015: 495, 2018: 499, 2022: 495, 2025: 470 },
+      lectura:      { 2000: null, 2003: null, 2006: 475, 2009: 488, 2012: 485, 2015: 501, 2018: 483, 2022: 494, 2025: 461 },
+      ciencias:     { 2000: null, 2003: null, 2006: 509, 2009: 500, 2012: 501, 2015: 496, 2018: 495, 2022: 504, 2025: 490 },
     },
   },
   {
@@ -162,9 +165,9 @@ export const GEOGRAPHIC_AREAS: GeographicArea[] = [
     category: 'comunidad',
     regionCode: 'GA',
     historicalScores: {
-      matematicas: { 2000: null, 2003: null, 2006: 486, 2009: 489, 2012: 489, 2015: 494, 2018: 498, 2022: 486, 2025: 466 },
-      lectura:      { 2000: null, 2003: null, 2006: 461, 2009: 492, 2012: 499, 2015: 509, 2018: 494, 2022: 485, 2025: 454 },
-      ciencias:     { 2000: null, 2003: null, 2006: 491, 2009: 506, 2012: 512, 2015: 512, 2018: 510, 2022: 506, 2025: 486 },
+      matematicas: { 2000: null, 2003: null, 2006: 494, 2009: 489, 2012: 489, 2015: 494, 2018: 498, 2022: 486, 2025: 466 },
+      lectura:      { 2000: null, 2003: null, 2006: 479, 2009: 485, 2012: 499, 2015: 509, 2018: 494, 2022: 485, 2025: 454 },
+      ciencias:     { 2000: null, 2003: null, 2006: 504, 2009: 506, 2012: 512, 2015: 512, 2018: 510, 2022: 506, 2025: 486 },
     },
   },
   {
@@ -174,9 +177,9 @@ export const GEOGRAPHIC_AREAS: GeographicArea[] = [
     category: 'comunidad',
     regionCode: 'NC',
     historicalScores: {
-      matematicas: { 2000: null, 2003: null, 2006: 511, 2009: 511, 2012: 517, 2015: 518, 2018: 503, 2022: 492, 2025: 462 },
-      lectura:      { 2000: null, 2003: null, 2006: 484, 2009: 497, 2012: 503, 2015: 514, 2018: 472, 2022: 478, 2025: 441 },
-      ciencias:     { 2000: null, 2003: null, 2006: 511, 2009: 511, 2012: 514, 2015: 512, 2018: 492, 2022: 489, 2025: 472 },
+      matematicas: { 2000: null, 2003: null, 2006: 515, 2009: 511, 2012: 517, 2015: 518, 2018: 503, 2022: 492, 2025: 462 },
+      lectura:      { 2000: null, 2003: null, 2006: 480, 2009: 497, 2012: 509, 2015: 514, 2018: 472, 2022: 478, 2025: 441 },
+      ciencias:     { 2000: null, 2003: null, 2006: 511, 2009: 509, 2012: 514, 2015: 512, 2018: 492, 2022: 489, 2025: 472 },
     },
   },
   {
@@ -186,9 +189,9 @@ export const GEOGRAPHIC_AREAS: GeographicArea[] = [
     category: 'comunidad',
     regionCode: 'AR',
     historicalScores: {
-      matematicas: { 2000: null, 2003: null, 2006: 498, 2009: 506, 2012: 502, 2015: 500, 2018: 497, 2022: 487, 2025: 462 },
-      lectura:      { 2000: null, 2003: null, 2006: 473, 2009: 495, 2012: 499, 2015: 506, 2018: 490, 2022: 488, 2025: 461 },
-      ciencias:     { 2000: null, 2003: null, 2006: 500, 2009: 505, 2012: 510, 2015: 508, 2018: 493, 2022: 499, 2025: 482 },
+      matematicas: { 2000: null, 2003: null, 2006: 513, 2009: 506, 2012: 496, 2015: 500, 2018: 497, 2022: 487, 2025: 462 },
+      lectura:      { 2000: null, 2003: null, 2006: 483, 2009: 495, 2012: 493, 2015: 506, 2018: 490, 2022: 488, 2025: 461 },
+      ciencias:     { 2000: null, 2003: null, 2006: 513, 2009: 505, 2012: 504, 2015: 508, 2018: 493, 2022: 499, 2025: 482 },
     },
   },
   {
@@ -198,8 +201,8 @@ export const GEOGRAPHIC_AREAS: GeographicArea[] = [
     category: 'comunidad',
     regionCode: 'AS',
     historicalScores: {
-      matematicas: { 2000: null, 2003: null, 2006: 498, 2009: 500, 2012: 500, 2015: 492, 2018: 491, 2022: 495, 2025: 469 },
-      lectura:      { 2000: null, 2003: null, 2006: 486, 2009: 490, 2012: 504, 2015: 498, 2018: 495, 2022: 497, 2025: 471 },
+      matematicas: { 2000: null, 2003: null, 2006: 498, 2009: 493, 2012: 500, 2015: 492, 2018: 491, 2022: 495, 2025: 469 },
+      lectura:      { 2000: null, 2003: null, 2006: 477, 2009: 490, 2012: 504, 2015: 498, 2018: 495, 2022: 497, 2025: 471 },
       ciencias:     { 2000: null, 2003: null, 2006: 508, 2009: 502, 2012: 517, 2015: 501, 2018: 496, 2022: 503, 2025: 492 },
     },
   },
@@ -210,9 +213,9 @@ export const GEOGRAPHIC_AREAS: GeographicArea[] = [
     category: 'comunidad',
     regionCode: 'RI',
     historicalScores: {
-      matematicas: { 2000: null, 2003: null, 2006: 496, 2009: 504, 2012: 503, 2015: 505, 2018: 497, 2022: 493, 2025: 462 },
-      lectura:      { 2000: null, 2003: null, 2006: 483, 2009: 498, 2012: 503, 2015: 491, 2018: 467, 2022: 487, 2025: 461 },
-      ciencias:     { 2000: null, 2003: null, 2006: 497, 2009: 503, 2012: 510, 2015: 498, 2018: 487, 2022: 500, 2025: 484 },
+      matematicas: { 2000: null, 2003: null, 2006: 526, 2009: 504, 2012: 503, 2015: 505, 2018: 497, 2022: 493, 2025: 462 },
+      lectura:      { 2000: null, 2003: null, 2006: 492, 2009: 498, 2012: 490, 2015: 491, 2018: 467, 2022: 487, 2025: 461 },
+      ciencias:     { 2000: null, 2003: null, 2006: 519, 2009: 509, 2012: 510, 2015: 498, 2018: 487, 2022: 500, 2025: 484 },
     },
   },
   {
@@ -222,9 +225,9 @@ export const GEOGRAPHIC_AREAS: GeographicArea[] = [
     category: 'comunidad',
     regionCode: 'PV',
     historicalScores: {
-      matematicas: { 2000: null, 2003: 487, 2006: 501, 2009: 510, 2012: 505, 2015: 492, 2018: 499, 2022: 482, 2025: 460 },
+      matematicas: { 2000: null, 2003: 502, 2006: 501, 2009: 510, 2012: 505, 2015: 492, 2018: 499, 2022: 482, 2025: 460 },
       lectura:      { 2000: null, 2003: 497, 2006: 487, 2009: 494, 2012: 498, 2015: 491, 2018: 475, 2022: 466, 2025: 419 },
-      ciencias:     { 2000: null, 2003: 485, 2006: 495, 2009: 495, 2012: 506, 2015: 483, 2018: 487, 2022: 480, 2025: 459 },
+      ciencias:     { 2000: null, 2003: 484, 2006: 495, 2009: 495, 2012: 506, 2015: 483, 2018: 487, 2022: 480, 2025: 459 },
     },
   },
   {
@@ -236,7 +239,7 @@ export const GEOGRAPHIC_AREAS: GeographicArea[] = [
     historicalScores: {
       matematicas: { 2000: null, 2003: 494, 2006: 488, 2009: 496, 2012: 493, 2015: 500, 2018: 490, 2022: 469, 2025: null },
       lectura:      { 2000: null, 2003: 483, 2006: 477, 2009: 498, 2012: 501, 2015: 500, 2018: 484, 2022: 462, 2025: null },
-      ciencias:     { 2000: null, 2003: 492, 2006: 491, 2009: 497, 2012: 492, 2015: 504, 2018: 489, 2022: 477, 2025: null },
+      ciencias:     { 2000: null, 2003: 502, 2006: 491, 2009: 497, 2012: 492, 2015: 504, 2018: 489, 2022: 477, 2025: null },
     },
     notes: 'PISA 2025 sin dato comparable: el 23,2 % del alumnado quedó excluido y ni la OCDE ni el INEE permiten compararlo con otros territorios ni con ediciones anteriores.',
   },
@@ -261,8 +264,8 @@ export const GEOGRAPHIC_AREAS: GeographicArea[] = [
     regionCode: 'IB',
     historicalScores: {
       matematicas: { 2000: null, 2003: null, 2006: null, 2009: 464, 2012: 475, 2015: 476, 2018: 483, 2022: 471, 2025: 449 },
-      lectura:      { 2000: null, 2003: null, 2006: null, 2009: 457, 2012: 479, 2015: 485, 2018: 479, 2022: 472, 2025: 441 },
-      ciencias:     { 2000: null, 2003: null, 2006: null, 2009: 467, 2012: 483, 2015: 485, 2018: 482, 2022: 480, 2025: 471 },
+      lectura:      { 2000: null, 2003: null, 2006: null, 2009: 457, 2012: 476, 2015: 485, 2018: 479, 2022: 472, 2025: 441 },
+      ciencias:     { 2000: null, 2003: null, 2006: null, 2009: 461, 2012: 483, 2015: 485, 2018: 482, 2022: 480, 2025: 471 },
     },
   },
   {
@@ -285,9 +288,9 @@ export const GEOGRAPHIC_AREAS: GeographicArea[] = [
     category: 'comunidad',
     regionCode: 'MC',
     historicalScores: {
-      matematicas: { 2000: null, 2003: null, 2006: null, 2009: 478, 2012: 486, 2015: 470, 2018: 474, 2022: 463, 2025: 447 },
-      lectura:      { 2000: null, 2003: null, 2006: null, 2009: 480, 2012: 488, 2015: 486, 2018: 481, 2022: 468, 2025: 448 },
-      ciencias:     { 2000: null, 2003: null, 2006: null, 2009: 489, 2012: 497, 2015: 484, 2018: 479, 2022: 482, 2025: 470 },
+      matematicas: { 2000: null, 2003: null, 2006: null, 2009: 478, 2012: 462, 2015: 470, 2018: 474, 2022: 463, 2025: 447 },
+      lectura:      { 2000: null, 2003: null, 2006: null, 2009: 480, 2012: 462, 2015: 486, 2018: 481, 2022: 468, 2025: 448 },
+      ciencias:     { 2000: null, 2003: null, 2006: null, 2009: 484, 2012: 479, 2015: 484, 2018: 479, 2022: 482, 2025: 470 },
     },
     notes: 'PISA 2025: el 12,7 % del alumnado quedó excluido; se puede comparar, pero con cautela por un posible sesgo al alza.',
   },
@@ -300,7 +303,7 @@ export const GEOGRAPHIC_AREAS: GeographicArea[] = [
     historicalScores: {
       matematicas: { 2000: null, 2003: null, 2006: null, 2009: null, 2012: 461, 2015: 473, 2018: 470, 2022: 469, 2025: 454 },
       lectura:      { 2000: null, 2003: null, 2006: null, 2009: null, 2012: 457, 2015: 475, 2018: 464, 2022: 468, 2025: 451 },
-      ciencias:     { 2000: null, 2003: null, 2006: null, 2009: null, 2012: 476, 2015: 474, 2018: 473, 2022: 479, 2025: 473 },
+      ciencias:     { 2000: null, 2003: null, 2006: null, 2009: null, 2012: 483, 2015: 474, 2018: 473, 2022: 479, 2025: 473 },
     },
   },
   {
@@ -311,7 +314,7 @@ export const GEOGRAPHIC_AREAS: GeographicArea[] = [
     regionCode: 'AN',
     historicalScores: {
       matematicas: { 2000: null, 2003: null, 2006: 462, 2009: 462, 2012: 472, 2015: 466, 2018: 467, 2022: 457, 2025: 442 },
-      lectura:      { 2000: null, 2003: null, 2006: 447, 2009: 461, 2012: 477, 2015: 479, 2018: 466, 2022: 461, 2025: 441 },
+      lectura:      { 2000: null, 2003: null, 2006: 445, 2009: 461, 2012: 477, 2015: 479, 2018: 466, 2022: 461, 2025: 441 },
       ciencias:     { 2000: null, 2003: null, 2006: 474, 2009: 469, 2012: 486, 2015: 473, 2018: 471, 2022: 473, 2025: 462 },
     },
   },
@@ -322,7 +325,7 @@ export const GEOGRAPHIC_AREAS: GeographicArea[] = [
     category: 'comunidad',
     regionCode: 'CN',
     historicalScores: {
-      matematicas: { 2000: null, 2003: null, 2006: null, 2009: 452, 2012: null, 2015: 452, 2018: 460, 2022: 447, 2025: 442 },
+      matematicas: { 2000: null, 2003: null, 2006: null, 2009: 435, 2012: null, 2015: 452, 2018: 460, 2022: 447, 2025: 442 },
       lectura:      { 2000: null, 2003: null, 2006: null, 2009: 448, 2012: null, 2015: 483, 2018: 472, 2022: 463, 2025: 445 },
       ciencias:     { 2000: null, 2003: null, 2006: null, 2009: 452, 2012: null, 2015: 475, 2018: 470, 2022: 473, 2025: 469 },
     },
