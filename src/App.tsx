@@ -296,20 +296,19 @@ export default function App() {
 
           {/* Bottom Sub-footer */}
           <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-            <div>
-              <span>Informe PISA España & Países OCDE (2000–2025) · Acceso Abierto.</span>
-            </div>
-            <div className="flex items-center gap-1 text-[11px] text-slate-400">
-              <span>Desarrollado con dedicación por</span>
+            <p>
+              © {new Date().getFullYear()} Informe PISA interactivo. Todos los derechos reservados.
+            </p>
+            <p>
+              Web hecha por{' '}
               <a
-                href="https://www.linkedin.com/in/antoniomadrazo/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-slate-600 hover:text-indigo-600 underline"
+                href="https://software.apmy.es/"
+                className="font-medium text-slate-700 hover:text-indigo-600 underline"
               >
-                Antonio Madrazo Yáñez
+                APMYSoft
               </a>
-            </div>
+              .
+            </p>
           </div>
         </div>
       </footer>
