@@ -5,7 +5,7 @@ PISA para España, sus comunidades autónomas, las medias OCDE y UE y una
 selección de países, con líneas de tendencia por área. La primera versión la
 generó Gemini 3.8 Flash en Google AI Studio, que se inventó los datos de 2025
 y cometió otros errores. El 7 de diciembre de 2026 se contrastaron las cifras
-con las fuentes oficiales y se corrigieron 213. Falta desplegar la corrección.
+con las fuentes oficiales, se corrigieron 213 y la corrección está publicada.
 
 <!-- nexus:indice -->
 ## Base
@@ -32,8 +32,8 @@ con las fuentes oficiales y se corrigieron 213. Falta desplegar la corrección.
 
 ## Publicación
 
-- [ ] R-9 Desplegar los datos corregidos
-  La web pública sigue mostrando las cifras inventadas hasta que se publique la corrección.
+- [x] R-9 Desplegar los datos corregidos
+  Publicado el 7-12-2026. La web y sus descargas en CSV y JSON muestran ya las cifras oficiales.
 <!-- /nexus:indice -->
 
 ## Detalle de lo pendiente
@@ -71,15 +71,3 @@ Los datos están en `src/data/pisaData.ts`; su cabecera lista las fuentes.
   INEE y el anexo B2 de los informes de la OCDE. El SEIE 2014 no da las
   medias de 2012 por comunidad, solo los niveles de rendimiento.
 - Añadir los datos de Ceuta y Melilla de 2009, que ahora están vacíos.
-
-### R-9 Desplegar los datos corregidos
-
-- Hacer commit y push de `src/data/pisaData.ts`, los textos de
-  `KeyInsightsSummary.tsx` y `DataTableModal.tsx` y este fichero. El flujo de
-  GitHub Actions publica en Pages.
-- Riesgo: en local, `npm ci` falla porque `package-lock.json` no incluye las
-  dependencias opcionales de `@tailwindcss/oxide` 4.3.3. El último despliegue
-  (23-9-2026) funcionó; si el nuevo falla, regenerar el lockfile con
-  `npm install`.
-- La ficha del proyecto en APMYSoft (R-72 de su hoja de ruta) espera a este
-  despliegue para publicarse.
