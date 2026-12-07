@@ -36,6 +36,8 @@ con las fuentes oficiales, se corrigieron 213 y la corrección está publicada. 
 
 - [x] R-9 Desplegar los datos corregidos
   Publicado el 7-12-2026. La web y sus descargas en CSV y JSON muestran ya las cifras oficiales.
+- [x] R-11 Icono propio en la pestaña y en la pantalla de inicio
+  La web tiene favicon en SVG y un icono para iOS, vectorizados a partir del diseño que el propietario generó con Gemini. El mismo icono la representa en APMYSoft.
 <!-- /nexus:indice -->
 
 ## Detalle de lo pendiente
