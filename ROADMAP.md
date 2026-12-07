@@ -39,7 +39,7 @@ con las fuentes oficiales, se corrigieron 213 y la corrección está publicada. 
 - [x] R-11 Icono propio en la pestaña y en la pantalla de inicio
   La web tiene favicon en SVG y un icono para iOS, vectorizados a partir del diseño que el propietario generó con Gemini. El mismo icono la representa en APMYSoft.
 - [x] R-12 Medición de visitas y alta en Search Console
-  La web cuenta las visitas con Cloudflare Web Analytics, sin cookies, en el sitio apmysoft.github.io que comparte con Obra en datos, y lleva la etiqueta de verificación de Google Search Console.
+  La web cuenta las visitas con Cloudflare Web Analytics, sin cookies, en el sitio apmysoft.github.io que comparte con Obra en datos. Está verificada en Google Search Console y tiene sitemap.
 <!-- /nexus:indice -->
 
 ## Detalle de lo pendiente
