@@ -40,8 +40,28 @@ con las fuentes oficiales, se corrigieron 213 y la corrección está publicada. 
   La web tiene favicon en SVG y un icono para iOS, vectorizados a partir del diseño que el propietario generó con Gemini. El mismo icono la representa en APMYSoft.
 - [x] R-12 Medición de visitas y alta en Search Console
   La web cuenta las visitas con Cloudflare Web Analytics, sin cookies, en el sitio apmysoft.github.io que comparte con Obra en datos. Está verificada en Google Search Console y tiene sitemap.
+- [ ] R-13 Vista previa al compartir y dirección canónica
+  Añadir imagen, dirección y título para que al compartir la web en LinkedIn, WhatsApp o X aparezca una tarjeta completa, y declarar la dirección canónica para Google.
 <!-- /nexus:indice -->
 
 ## Detalle de lo pendiente
 
-No hay tareas pendientes. Los datos están en `src/data/pisaData.ts`; su cabecera lista las fuentes.
+Los datos están en `src/data/pisaData.ts`; su cabecera lista las fuentes.
+
+### R-13 Vista previa al compartir y dirección canónica
+
+- **Situación** (7/12/2026): `index.html` tiene `og:title`, `og:description`,
+  `og:type` y `twitter:card=summary_large_image`, pero le faltan `og:image`,
+  `og:url`, `og:site_name`, `og:locale` y `<link rel="canonical">`. Search
+  Console confirma que la página no declara canónica.
+- **Imagen**: 1200×630 en `public/og-image.png`, con el estilo de la web y el
+  gráfico de la evolución de España, por ejemplo. Sin cifras que puedan
+  quedar desfasadas. Añadir `og:image:width`, `og:image:height` y
+  `og:image:alt`.
+- **Direcciones absolutas**: `https://apmysoft.github.io/Informe-Pisa-interactivo/`
+  para la canónica, `og:url` y `og:image`. La `base` de Vite solo cambia las
+  rutas relativas.
+- **Hecho cuando**: la web publicada sirve las etiquetas y la imagen, y la
+  tarjeta se ve bien en el Post Inspector de LinkedIn.
+- **Referencia**: Obra en datos, tarea R-6, generó su imagen con Chrome sin
+  ventana a partir de una página HTML con el estilo de la web.
