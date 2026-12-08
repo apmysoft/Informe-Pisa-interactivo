@@ -1,0 +1,102 @@
+<!doctype html>
+<!--
+  Plantilla de la imagen para compartir (public/og-image.png, 1200×630).
+  Regenerar desde la raíz del proyecto:
+    google-chrome --headless=new --hide-scrollbars --window-size=1200,630 \
+      --virtual-time-budget=5000 --screenshot=public/og-image.png scripts/og-image.html
+  Las puntuaciones de España se copian de src/data/pisaData.ts.
+-->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 36px;
+  }
+  .card {
+    width: 100%; height: 100%;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 28px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .06);
+    padding: 40px 48px 32px;
+    display: flex; flex-direction: column;
+  }
+  header { display: flex; align-items: center; gap: 22px; }
+  header img { width: 84px; height: 84px; border-radius: 18px; box-shadow: 0 0 0 1px #e2e8f0; }
+  h1 { font-size: 52px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+  .sub { font-size: 24px; color: #64748b; font-weight: 500; margin-top: 8px; }
+  .caption { margin-top: 26px; font-size: 19px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: .06em; }
+  .chart { flex: 1; margin-top: 6px; }
+  footer { display: flex; align-items: center; justify-content: space-between; }
+  .legend { display: flex; gap: 30px; font-size: 22px; font-weight: 700; }
+  .legend span { display: inline-flex; align-items: center; gap: 10px; }
+  .legend i { width: 30px; height: 6px; border-radius: 3px; display: inline-block; }
+  .tag {
+    font-size: 19px; font-weight: 600; color: #4338ca;
+    background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 10px; padding: 7px 14px;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <header>
+    <img src="../public/favicon.svg" alt="">
+    <div>
+      <h1>Informe PISA · Histórico 2000–2025</h1>
+      <p class="sub">España, comunidades autónomas y países de la OCDE</p>
+    </div>
+  </header>
+  <p class="caption">España · puntuación media por competencia</p>
+  <svg class="chart" id="chart"></svg>
+  <footer>
+    <div class="legend">
+      <span><i style="background:#2563eb"></i>Matemáticas</span>
+      <span><i style="background:#d97706"></i>Lectura</span>
+      <span><i style="background:#7c3aed"></i>Ciencias</span>
+    </div>
+    <div class="tag">Datos oficiales de la OCDE y el INEE</div>
+  </footer>
+</div>
+<script>
+  const years = [2000, 2003, 2006, 2009, 2012, 2015, 2018, 2022, 2025];
+  const series = [
+    { color: '#2563eb', v: [476, 485, 480, 483, 484, 486, 481, 473, 457] },
+    { color: '#d97706', v: [493, 481, 461, 481, 488, 496, 477, 474, 451] },
+    { color: '#7c3aed', v: [491, 487, 488, 488, 496, 493, 483, 485, 477] },
+  ];
+  const svg = document.getElementById('chart');
+  const { width: W, height: H } = svg.getBoundingClientRect();
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const pad = { l: 40, r: 40, t: 14, b: 40 };
+  const yMin = 445, yMax = 502;
+  const x = (yr) => pad.l + (yr - 2000) / 25 * (W - pad.l - pad.r);
+  const y = (s) => pad.t + (yMax - s) / (yMax - yMin) * (H - pad.t - pad.b);
+  const ns = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs) => {
+    const e = document.createElementNS(ns, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    return svg.appendChild(e);
+  };
+  for (const s of [450, 475, 500]) {
+    el('line', { x1: pad.l, x2: W - pad.r, y1: y(s), y2: y(s), stroke: '#e2e8f0', 'stroke-width': 1.5 });
+  }
+  for (const yr of years) {
+    const t = el('text', { x: x(yr), y: H - 8, 'text-anchor': 'middle', fill: '#64748b',
+      'font-size': 20, 'font-weight': 600, 'font-family': 'Plus Jakarta Sans' });
+    t.textContent = yr;
+  }
+  for (const s of series) {
+    const d = s.v.map((v, i) => `${i ? 'L' : 'M'}${x(years[i]).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+    el('path', { d, fill: 'none', stroke: s.color, 'stroke-width': 5, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+    s.v.forEach((v, i) => el('circle', { cx: x(years[i]), cy: y(v), r: 6.5, fill: '#fff', stroke: s.color, 'stroke-width': 3.5 }));
+  }
+</script>
+</body>
+</html>
